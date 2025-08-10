@@ -40,17 +40,7 @@ func (h *AuthHandler) Register(c *gin.Context) {
 	c.JSON(http.StatusCreated, utils.NewSuccessResponse("User registered successfully. Please check your email for verification.", user))
 }
 
-// Login handles user login
-// @Summary Login user
-// @Description Authenticate user and return JWT token
-// @Tags auth
-// @Accept json
-// @Produce json
-// @Param request body LoginRequest true "Login request"
-// @Success 200 {object} utils.BaseResponse
-// @Failure 400 {object} utils.BaseResponse
-// @Failure 401 {object} utils.BaseResponse
-// @Router /auth/login [post]
+
 func (h *AuthHandler) Login(c *gin.Context) {
 	var req LoginRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -71,17 +61,7 @@ func (h *AuthHandler) Login(c *gin.Context) {
 	c.JSON(http.StatusOK, utils.NewSuccessResponse("Login successful", gin.H{"token": token}))
 }
 
-// VerifyEmail handles email verification
-// @Summary Verify email address
-// @Description Verify user email with verification token
-// @Tags auth
-// @Accept json
-// @Produce json
-// @Param token query string true "Verification token"
-// @Success 200 {object} utils.BaseResponse
-// @Failure 400 {object} utils.BaseResponse
-// @Failure 404 {object} utils.BaseResponse
-// @Router /auth/verify-email [get]
+
 func (h *AuthHandler) VerifyEmail(c *gin.Context) {
 	token := c.Query("token")
 	if token == "" {
@@ -106,17 +86,6 @@ func (h *AuthHandler) VerifyEmail(c *gin.Context) {
 	c.JSON(http.StatusOK, utils.NewSuccessResponse("Email verified successfully", nil))
 }
 
-// ResendVerification handles resending verification email
-// @Summary Resend verification email
-// @Description Resend email verification token
-// @Tags auth
-// @Accept json
-// @Produce json
-// @Param email query string true "User email"
-// @Success 200 {object} utils.BaseResponse
-// @Failure 400 {object} utils.BaseResponse
-// @Failure 404 {object} utils.BaseResponse
-// @Router /auth/resend-verification [post]
 func (h *AuthHandler) ResendVerification(c *gin.Context) {
 	email := c.Query("email")
 	if email == "" {
@@ -141,7 +110,6 @@ func (h *AuthHandler) ResendVerification(c *gin.Context) {
 	c.JSON(http.StatusOK, utils.NewSuccessResponse("Verification email sent successfully", nil))
 }
 
-// LoginRequest represents the login request structure
 type LoginRequest struct {
 	Email    string `json:"email" binding:"required,email"`
 	Password string `json:"password" binding:"required"`
